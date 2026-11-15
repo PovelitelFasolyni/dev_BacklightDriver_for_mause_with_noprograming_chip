@@ -29,3 +29,8 @@ db.sqlite3
 
 # Файлы без расширения
 Materials
+
+#Файлы PyInstaller
+*.spec
+dist/
+build/
