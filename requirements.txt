@@ -1,0 +1,4 @@
+customtkinter
+pyusb
+libusb-package
+wmi
