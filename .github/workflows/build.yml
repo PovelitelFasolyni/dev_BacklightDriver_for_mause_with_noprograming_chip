@@ -1,0 +1,41 @@
+name: Build Executable
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'  # Рекомендуется 3.10-3.12, customtkinter хорошо поддерживается
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install nuitka
+
+      - name: Build with Nuitka
+        uses: Nuitka/Nuitka-Action@main
+        with:
+          script-name: main.py
+          mode: app  # Создаёт exe в папке build/
+          enable-plugins: tk-inter  # Обязательно для customtkinter (на основе tkinter)
+          include-package: libusb_package  # Явно включить libusb_package, чтобы предотвратить отсутствие DLL
+          output-dir: build
+          disable-console: true  # Раскомментируйте, если не хотите видеть консольное окно
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aceline-AGS-C01
+          path: build/
+          include-hidden-files: true  # Обязательно, иначе .libs и другие скрытые папки не загрузятся [citation:10][citation:13]
