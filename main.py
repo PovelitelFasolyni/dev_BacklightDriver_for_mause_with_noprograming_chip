@@ -1,4 +1,17 @@
+import platform
 import customtkinter as ctk
+
+if platform.system() not in ("Windows", "Linux"):
+    app = ctk.CTk()
+    app.title("Aceline AGS-C01")
+    app.geometry("400x150")
+    ctk.CTkLabel(
+        app,
+        text=f"Не поддерживается на вашем устройстве\n({platform.system()})",
+        font=("Arial", 16)
+    ).pack(expand=True)
+    app.mainloop()
+    raise SystemExit
 
 from logic import *
 
@@ -46,11 +59,11 @@ def velocity_change(value):
 def on_mode_change():
     mode = mode_var.get()
     if mode == 1:
-        flash_velocity.configure(state="disablet", button_color="grey", progress_color="grey")
+        flash_velocity.configure(state="disabled", button_color="grey", progress_color="grey")
         print("Выбран: Off mod")
         backlight_off()
     elif mode == 2:
-        flash_velocity.configure(state="disablet", button_color="grey", progress_color="grey")
+        flash_velocity.configure(state="disabled", button_color="grey", progress_color="grey")
         print("Выбран: Static mod")
         backlight_static()
     elif mode == 3:
@@ -58,7 +71,7 @@ def on_mode_change():
         print("Выбран: Flash all colors mod")
         backlight_flash_all_colors(0x10)
     elif mode == 4:
-        flash_velocity.configure(state="disablet", button_color="grey", progress_color="grey")
+        flash_velocity.configure(state="disabled", button_color="grey", progress_color="grey")
         print("Выбран: Upon click mod")
         backlight_click()
 
@@ -91,10 +104,16 @@ interface_choose = ctk.CTkComboBox(
     master=frame_for_replace_driver,
     width=372,
     height=20,
-    values=usb_devices
+    values=usb_devices,
+    font=("Arial", 12)
 )
 interface_choose.place(x=10, y=10)
 
+if platform.system() != "Windows":
+    interface_choose.configure(
+        values=["hidraw (Функционал смены интерфейса пока не добавлен)"])
+    interface_choose.set("hidraw (Функционал смены интерфейса пока не добавлен)")
+    interface_choose.configure(state="disabled")
 
 # FRAME FOR RADIOBUTTON
 frame_for_radiobutton = ctk.CTkFrame(
@@ -129,7 +148,7 @@ flash_velocity = ctk.CTkSlider(
     number_of_steps=5,
     command=velocity_change,
     variable=value_var,
-    state="disablet",
+    state="disabled",
     button_color="grey",
     progress_color="grey"
 )
