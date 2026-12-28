@@ -68,7 +68,6 @@ jobs:
             script-name: main.py
             mode: app
             enable-plugins: tk-inter
-            include-package: libusb_package
             output-dir: build
             disable-console: true
 
